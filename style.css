@@ -641,7 +641,7 @@ body {
    ================================================================== */
 /* Container Utama */
 .img-faq-section {
-  background-color: #f8fafc; /* Sesuaikan dengan background landing page Anda */
+  background-color: #f8fafc;
   padding: 40px 16px;
   display: flex;
   flex-direction: column;
@@ -654,7 +654,7 @@ body {
   max-width: 600px;
   text-align: center;
   margin-bottom: 24px;
-  margin-top: -20px;
+  margin-top: -10px;
   font-family: "Montserrat", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -667,19 +667,10 @@ body {
 }
 
 .img-faq-subtitle {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   color: #64748b;
   margin-top: 4px;
-}
-
-@media (max-width: 480px) {
-  .img-faq-title {
-    font-size: 24px;
-  }
-  .img-faq-subtitle {
-    font-size: 14px;
-  }
 }
 
 /* Pembungkus Daftar FAQ */
@@ -709,62 +700,124 @@ body {
 }
 
 .img-faq-item.is-open {
-  border-color: hsl(208, 66%, 17%);
+  border-color: #0f2e4a;
   box-shadow: 0 10px 15px -3px rgba(15, 46, 74, 0.1);
 }
 
-/* Tombol Pertanyaan (Dengan Padding untuk Mengecilkan Skala Gambar & Ruang Ikon) */
+/* Tombol Pertanyaan */
 .img-faq-trigger {
   width: 100%;
-  padding: 14px 48px 14px 20px; /* Kanan 48px agar teks aman dari ikon +/x */
+  padding: 0 44px 0 4px;
   margin: 0;
   border: none;
   background: #ffffff;
   cursor: pointer;
   display: block;
   position: relative;
+  overflow: hidden;
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Membuat Semua Gambar Responsif */
-.img-faq-trigger img,
+/* Gambar Responsif */
+.img-faq-trigger img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: -12%;
+  margin-bottom: -12%;
+}
+
+/* Hanya memotong gambar PERTANYAAN, gambar jawaban tetap aman */
+.one .img-faq-trigger img,
+.two .img-faq-trigger img,
+.three .img-faq-trigger img,
+.five .img-faq-trigger img {
+  margin-top: -9%;
+}
+
+.for .img-faq-trigger img {
+  margin-top: -8%;
+  margin-bottom: -8%;
+}
+
 .img-faq-panel img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-/* Ikon + dan x Berputar Halus */
+/* Container Ikon '+' ke Panah Merah */
 .img-faq-icon {
   position: absolute;
   right: 20px;
   top: 50%;
-  transform: translateY(-50%) rotate(0deg);
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  font-size: 0;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Layer 1: Ikon '+' Biru */
+.img-faq-icon::before {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: Arial, sans-serif;
   font-size: 24px;
   font-weight: 700;
   line-height: 1;
   color: #0f2e4a;
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
   transition:
     transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.4s ease;
-  pointer-events: none;
-  user-select: none;
+    opacity 0.25s ease,
+    color 0.3s ease;
 }
 
-.img-faq-item.is-open .img-faq-icon {
-  transform: translateY(-50%) rotate(45deg);
+/* Layer 2: Ikon Panah ke Bawah Merah */
+.img-faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2.5px solid #dc2626;
+  border-bottom: 2.5px solid #dc2626;
+  opacity: 0;
+  transform: translate(-50%, -65%) rotate(-45deg) scale(0.7);
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+/* Animasi Ikon Saat FAQ Terbuka */
+.img-faq-item.is-open .img-faq-icon::before {
+  opacity: 0;
   color: #dc2626;
+  transform: rotate(90deg) scale(0.7);
 }
 
-/* Panel Jawaban (Animasi Smooth + Padding untuk Mengecilkan Skala Teks) */
+.img-faq-item.is-open .img-faq-icon::after {
+  opacity: 1;
+  transform: translate(-50%, -65%) rotate(45deg) scale(1);
+}
+
+/* Panel Jawaban (Animasi Smooth) */
 .img-faq-panel {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
   transform: translateY(-10px);
-  background-color: #0f2e4a; /* Samakan hex code ini dengan warna biru gelap gambar jawaban Anda */
+  background-color: #0f2e4a; /* Samakan hex code ini dengan warna navy gambar jawaban */
   padding: 0 24px;
   box-sizing: border-box;
   transition:
@@ -782,13 +835,38 @@ body {
   padding-bottom: 16px;
 }
 
-/* Penyesuaian Responsif di Layar HP */
+/* --- KHUSUS HOTSPOT LINK FAQ KE-6 --- */
+.faq-img-hotspot-wrap {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.faq-cta-hotspot {
+  position: absolute;
+  top: 18%; /* Tepat di atas baris "AMBIL AKSES E-BOOK SEKARANG!" */
+  left: 0%;
+  width: 100%;
+  height: 13%;
+  z-index: 5;
+  cursor: pointer;
+  border-radius: 6px;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Penyesuaian Layar HP */
 @media (max-width: 480px) {
+  .img-faq-title {
+    font-size: 24px;
+  }
+  .img-faq-subtitle {
+    font-size: 14px;
+  }
   .img-faq-container {
     gap: 12px;
   }
   .img-faq-trigger {
-    padding: 10px 88px 10px 10px;
+    padding: 10px 38px 10px 14px;
   }
   .img-faq-panel {
     padding: 0 14px;
@@ -799,7 +877,17 @@ body {
   }
   .img-faq-icon {
     right: 12px;
+    width: 20px;
+    height: 20px;
+  }
+  .img-faq-icon::before {
     font-size: 20px;
+  }
+  .img-faq-icon::after {
+    width: 7px;
+    height: 7px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
   }
 }
 /* ---- ========= MARGIN + ========= ---- */
