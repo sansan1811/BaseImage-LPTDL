@@ -639,103 +639,148 @@ body {
 /* ==================================================================
    === CSS FAQ SECTION (EXCLUSIVE ACCORDION) ===
    ================================================================== */
-.faq-section {
-  width: 100%;
-  background-color: #f8fafc;
-  padding: clamp(2.5rem, 8vw, 4.5rem) 0;
-  font-family:
-    "Montserrat",
-    -apple-system,
-    sans-serif;
-  box-sizing: border-box;
-}
-
-.faq-container {
-  width: calc(100% - 32px);
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.faq-main-title {
-  color: #0c3c60;
-  font-weight: 800;
-  text-align: center;
-  margin: 0 0 2rem 0;
-  font-size: clamp(1rem, 4vw, 1.7rem);
-}
-
-/* Wrapper untuk daftar pertanyaan */
-.faq-accordion-wrapper {
+/* Container Utama */
+.img-faq-section {
+  background-color: #f8fafc; /* Sesuaikan dengan background landing page Anda */
+  padding: 40px 16px;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  align-items: center;
 }
 
-/* Styling setiap item FAQ */
-.faq-item {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+/* Judul Section Berbasis Gambar */
+.img-faq-header {
+  width: 100%;
+  max-width: 460px;
+  margin-bottom: 24px;
+}
+
+.img-faq-header img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Pembungkus Daftar FAQ */
+.img-faq-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Kotak Per Item FAQ */
+.img-faq-item {
+  width: 100%;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(12, 60, 96, 0.03);
-  transition: all 0.3s ease;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.faq-item[open] {
-  border-color: #569cb9;
-  box-shadow: 0 8px 20px rgba(12, 60, 96, 0.07);
+.img-faq-item:hover {
+  border-color: #cbd5e1;
 }
 
-/* Pertanyaan (Summary) */
-.faq-question {
-  padding: 15px 24px;
-  font-weight: 700;
-  color: #1e293b;
+.img-faq-item.is-open {
+  border-color: hsl(208, 66%, 17%);
+  box-shadow: 0 10px 15px -3px rgba(15, 46, 74, 0.1);
+}
+
+/* Tombol Pertanyaan (Dengan Padding untuk Mengecilkan Skala Gambar & Ruang Ikon) */
+.img-faq-trigger {
+  width: 100%;
+  padding: 14px 48px 14px 20px; /* Kanan 48px agar teks aman dari ikon +/x */
+  margin: 0;
+  border: none;
+  background: #ffffff;
   cursor: pointer;
-  list-style: none; /* Sembunyikan panah default browser */
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: clamp(0.7rem, 2.9vw, 1rem);
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.faq-question::-webkit-details-marker {
-  display: none;
+/* Membuat Semua Gambar Responsif */
+.img-faq-trigger img,
+.img-faq-panel img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* Indikator (+) yang berubah jadi (x) */
-.faq-question::after {
-  content: "+";
-  font-size: 1.5rem;
-  color: #569cb9;
-  transition: transform 0.3s ease;
+/* Ikon + dan x Berputar Halus */
+.img-faq-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: #0f2e4a;
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s ease;
+  pointer-events: none;
+  user-select: none;
 }
 
-.faq-item[open] .faq-question::after {
-  transform: rotate(45deg);
-  color: #dc3545;
+.img-faq-item.is-open .img-faq-icon {
+  transform: translateY(-50%) rotate(45deg);
+  color: #dc2626;
 }
 
-/* Jawaban (Container isi) */
-.faq-answer {
-  padding: 0 24px 18px 24px;
-  border-top: 1px solid #f1f5f9;
-  background-color: #fafafa;
+/* Panel Jawaban (Animasi Smooth + Padding untuk Mengecilkan Skala Teks) */
+.img-faq-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  background-color: #0f2e4a; /* Samakan hex code ini dengan warna biru gelap gambar jawaban Anda */
+  padding: 0 24px;
+  box-sizing: border-box;
+  transition:
+    max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.4s ease;
 }
 
-.faq-answer p {
-  color: #475569;
-  line-height: 1.6;
-  margin: 18px 0 0 0;
-  font-size: clamp(0.7rem, 2.9vw, 0.95rem);
+.img-faq-item.is-open .img-faq-panel {
+  max-height: 800px;
+  opacity: 1;
+  transform: translateY(0);
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 
-.move-co {
-  color: #475569;
-  font-weight: bold;
-  text-decoration: underline;
+/* Penyesuaian Responsif di Layar HP */
+@media (max-width: 480px) {
+  .img-faq-container {
+    gap: 12px;
+  }
+  .img-faq-trigger {
+    padding: 10px 78px 10px 10px;
+  }
+  .img-faq-panel {
+    padding: 0 14px;
+  }
+  .img-faq-item.is-open .img-faq-panel {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .img-faq-icon {
+    right: 12px;
+    font-size: 20px;
+  }
 }
-
 /* ---- ========= MARGIN + ========= ---- */
 .pengalaman {
   margin-top: 0.5rem;

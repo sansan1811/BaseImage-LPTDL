@@ -49,5 +49,31 @@ function startTimer() {
   }, 1000);
 }
 
+// FAQ
+document.addEventListener("DOMContentLoaded", function () {
+  const triggers = document.querySelectorAll(".img-faq-trigger");
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", function () {
+      const currentItem = this.closest(".img-faq-item");
+      const isOpen = currentItem.classList.contains("is-open");
+
+      // Tutup item lain yang sedang terbuka
+      document.querySelectorAll(".img-faq-item").forEach((item) => {
+        item.classList.remove("is-open");
+        item
+          .querySelector(".img-faq-trigger")
+          .setAttribute("aria-expanded", "false");
+      });
+
+      // Buka item yang diklik jika sebelumnya tertutup
+      if (!isOpen) {
+        currentItem.classList.add("is-open");
+        this.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+});
+
 // Picu jalannya fungsi saat halaman pertama kali dibuka
 startTimer();
